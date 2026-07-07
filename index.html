@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DineSlot Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fb;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #1f2937;
+        }
+
+        .login-wrapper {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff6b35, #ffb703);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.16);
+        }
+
+        .login-logo {
+            width: 76px;
+            height: 76px;
+            background: #111827;
+            color: white;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .app-layout {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            padding: 20px 14px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 10px 24px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: #ff6b35;
+            color: white;
+            border-radius: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+        }
+
+        .brand-title {
+            font-weight: 900;
+            font-size: 21px;
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            border-radius: 14px;
+            margin-bottom: 7px;
+            cursor: pointer;
+            color: #6b7280;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .nav-link-custom:hover {
+            background: #fff7ed;
+            color: #c2410c;
+        }
+
+        .nav-link-custom.active {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            width: 26px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 78px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            position: sticky;
+            top: 0;
+            z-index: 8;
+        }
+
+        .top-search {
+            width: 380px;
+            background: #f3f4f6;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 18px;
+            outline: none;
+        }
+
+        .profile-badge {
+            width: 44px;
+            height: 44px;
+            background: #ff6b35;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+        }
+
+        .page-container {
+            padding: 26px;
+        }
+
+        .hero {
+    background:
+        radial-gradient(circle at top right, rgba(255, 183, 3, 0.35), transparent 28%),
+        linear-gradient(135deg, #0f172a, #1d4ed8 58%, #ff6b35);
+    color: white;
+    border-radius: 28px;
+    padding: 46px;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 16px 40px rgba(15,23,42,0.24);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "🍽";
+    position: absolute;
+    right: 35px;
+    bottom: -12px;
+    font-size: 150px;
+    opacity: 0.12;
+}
+
+.hero h1 {
+    font-size: 44px;
+    font-weight: 950;
+    line-height: 1.12;
+    position: relative;
+    z-index: 2;
+}
+
+.hero p {
+    max-width: 680px;
+    color: #e0f2fe;
+    font-size: 17px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 2;
+}
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.15;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: #dbeafe;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .btn-orange {
+            background: #ff6b35;
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 800;
+        }
+
+        .btn-blue-outline {
+            background: transparent;
+            border: 1px solid #93c5fd;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 800;
+        }
+
+        .quick-panels {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 26px;
+        }
+
+        .quick-card {
+            background: white;
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-3px);
+            border-color: #ff6b35;
+        }
+
+        .quick-card-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .quick-card-title {
+            font-size: 18px;
+            font-weight: 850;
+        }
+
+        .quick-card-desc {
+            color: #6b7280;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 900;
+            margin: 28px 0 16px;
+        }
+
+        .search-panel {
+            background: white;
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+            margin-bottom: 22px;
+        }
+
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 22px;
+        }
+
+        .restaurant-card {
+            background: white;
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+            border-left: 6px solid #ff6b35;
+            margin-bottom: 18px;
+        }
+
+        .restaurant-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .restaurant-name {
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .muted {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .status-open {
+            color: #15803d;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .status-closed {
+            color: #dc2626;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .soft-badge {
+            display: inline-block;
+            background: #fff7ed;
+            color: #c2410c;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            margin: 4px 5px 0 0;
+        }
+
+        .info-panel {
+            background: white;
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+            margin-bottom: 18px;
+        }
+
+        .slot-item {
+            border: 1px solid #e5e7eb;
+            padding: 13px 14px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            transition: 0.2s;
+        }
+
+        .slot-item:hover,
+        .slot-selected {
+            background: #fff7ed;
+            border-color: #ff6b35;
+        }
+
+        .table-map {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .table-chip {
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 16px;
+            padding: 15px 8px;
+            text-align: center;
+            font-weight: 900;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .table-selected {
+            border-color: #111827;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .analytics-card {
+            background: white;
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+        }
+
+        .analytics-number {
+            color: #ff6b35;
+            font-size: 34px;
+            font-weight: 950;
+        }
+
+        .recommendation-box {
+            background: #111827;
+            color: white;
+            border-radius: 22px;
+            padding: 24px;
+            margin-top: 18px;
+        }
+
+        .history-card {
+            background: white;
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+            margin-bottom: 16px;
+        }
+
+        .menu-item {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 12px 0;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: #111827;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 13px;
+            font-weight: 900;
+        }
+
+        .mobile-bottom-nav {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding-bottom: 78px;
+            }
+
+            .topbar {
+                height: auto;
+                padding: 14px;
+                gap: 10px;
+            }
+
+            .top-search {
+                width: 100%;
+            }
+
+            .mobile-menu-btn {
+                display: inline-block;
+            }
+
+            .page-container {
+                padding: 14px;
+            }
+
+            .hero {
+                padding: 26px;
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .quick-panels {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .restaurant-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analytics-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .mobile-bottom-nav {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: white;
+                border-top: 1px solid #e5e7eb;
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                padding: 8px 4px;
+                z-index: 30;
+                box-shadow: 0 -4px 18px rgba(0,0,0,0.1);
+            }
+
+            .mobile-nav-item {
+                text-align: center;
+                color: #6b7280;
+                font-size: 11px;
+                font-weight: 800;
+                cursor: pointer;
+            }
+
+            .mobile-nav-item span {
+                display: block;
+                font-size: 21px;
+            }
+
+            .mobile-nav-item.active {
+                color: #ff6b35;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const API_BASE = "http://localhost:8080";
+
+function App() {
+    const [loggedIn, setLoggedIn] = React.useState(localStorage.getItem("dineslotUser") ? true : false);
+    const [userName, setUserName] = React.useState(localStorage.getItem("dineslotUser") || "Lokesh");
+    const [phone, setPhone] = React.useState("9999999999");
+
+    const [page, setPage] = React.useState("home");
+    const [area, setArea] = React.useState("Gachibowli");
+    const [openNow, setOpenNow] = React.useState(false);
+    const [familyFriendly, setFamilyFriendly] = React.useState(false);
+    const [budgetMax, setBudgetMax] = React.useState("999999");
+
+    const [restaurants, setRestaurants] = React.useState([]);
+    const [selectedRestaurant, setSelectedRestaurant] = React.useState(null);
+    const [selectedDate, setSelectedDate] = React.useState("2026-07-05");
+    const [slots, setSlots] = React.useState([]);
+    const [selectedSlot, setSelectedSlot] = React.useState("");
+    const [availableTables, setAvailableTables] = React.useState([]);
+    const [selectedTable, setSelectedTable] = React.useState(null);
+    const [guestCount, setGuestCount] = React.useState("4");
+
+    const [menu, setMenu] = React.useState([]);
+    const [reservations, setReservations] = React.useState([]);
+    const [message, setMessage] = React.useState("");
+
+    React.useEffect(() => {
+        if (loggedIn) {
+            loadReservations();
+            searchRestaurants(false);
+        }
+    }, [loggedIn]);
+
+    function login() {
+        if (!userName.trim()) {
+            alert("Please enter your name");
+            return;
+        }
+        localStorage.setItem("dineslotUser", userName);
+        setLoggedIn(true);
+    }
+
+    function logout() {
+        localStorage.removeItem("dineslotUser");
+        setLoggedIn(false);
+    }
+
+    function goTo(target) {
+        setPage(target);
+        setMessage("");
+
+        if (target === "history" || target === "analytics") {
+            loadReservations();
+        }
+
+        if (target === "dashboard") {
+            loadReservations();
+            searchRestaurants(false);
+        }
+    }
+
+    async function searchRestaurants(changePage = true) {
+        setMessage("");
+        if (changePage) setPage("search");
+        setSlots([]);
+        setAvailableTables([]);
+        setSelectedTable(null);
+
+        let url = `${API_BASE}/api/restaurants?area=${area}&budgetMax=${budgetMax}`;
+
+        if (openNow) url += "&openNow=true";
+        if (familyFriendly) url += "&familyFriendly=true";
+
+        try {
+            const res = await fetch(url);
+            const data = await res.json();
+            setRestaurants(data);
+        } catch (error) {
+            setMessage("Backend not connected. Please start DineSlot Java backend.");
+        }
+    }
+
+    async function hungryNow() {
+        setMessage("");
+        setPage("hungry");
+        setSlots([]);
+        setAvailableTables([]);
+        setSelectedTable(null);
+
+        try {
+            const res = await fetch(`${API_BASE}/api/restaurants/hungry-now?area=${area}`);
+            const data = await res.json();
+            setRestaurants(data);
+
+            if (data.length === 0) {
+                setMessage("No Hungry Now restaurants found. For demo, keep Paradise Biryani open 24 hours in MySQL.");
+            }
+        } catch (error) {
+            setMessage("Backend not connected.");
+        }
+    }
+
+    async function viewSlots(restaurant) {
+        setSelectedRestaurant(restaurant);
+        setSelectedSlot("");
+        setSelectedTable(null);
+        setAvailableTables([]);
+        setMessage("");
+        setPage("reservations");
+
+        try {
+            const res = await fetch(`${API_BASE}/api/restaurants/${restaurant.restaurantId}/slots?date=${selectedDate}`);
+            const data = await res.json();
+            setSlots(data);
+        } catch (error) {
+            setMessage("Unable to load slots.");
+        }
+    }
+
+    async function viewMenu(restaurant) {
+        setSelectedRestaurant(restaurant);
+        setMessage("");
+        setPage("menu");
+
+        try {
+            const res = await fetch(`${API_BASE}/api/restaurants/${restaurant.restaurantId}/menu`);
+            const data = await res.json();
+            setMenu(data);
+        } catch (error) {
+            setMessage("Unable to load menu.");
+        }
+    }
+
+    async function selectSlot(slot) {
+        setSelectedSlot(slot);
+        setSelectedTable(null);
+        setMessage("");
+
+        if (!selectedRestaurant) {
+            setMessage("Please select a restaurant first.");
+            return;
+        }
+
+        try {
+            const res = await fetch(`${API_BASE}/api/restaurants/${selectedRestaurant.restaurantId}/available-tables?date=${selectedDate}&slot=${slot}`);
+            const data = await res.json();
+            setAvailableTables(data);
+        } catch (error) {
+            setMessage("Unable to load tables.");
+        }
+    }
+
+    async function bookReservation() {
+        if (!selectedRestaurant || !selectedSlot || !selectedTable) {
+            setMessage("Please select restaurant, slot, and table.");
+            return;
+        }
+
+        const body = {
+            userName: userName,
+            phone: phone,
+            restaurantId: String(selectedRestaurant.restaurantId),
+            tableId: String(selectedTable.tableId),
+            reservationDate: selectedDate,
+            slotTime: selectedSlot,
+            guestCount: guestCount
+        };
+
+        try {
+            const res = await fetch(`${API_BASE}/api/reservations`, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(body)
+            });
+
+            const data = await res.json();
+
+            if (res.status === 409) {
+                setMessage(data.message + " Nearby slots: 19:00, 20:00, 20:30");
+            } else if (data.success) {
+                setMessage(`Reservation confirmed successfully. Reservation ID: ${data.reservationId}`);
+                await loadReservations();
+                await selectSlot(selectedSlot);
+                await loadSlotsAgain();
+            } else {
+                setMessage(data.message);
+            }
+        } catch (error) {
+            setMessage("Booking failed.");
+        }
+    }
+
+    async function loadSlotsAgain() {
+        if (!selectedRestaurant) return;
+
+        try {
+            const res = await fetch(`${API_BASE}/api/restaurants/${selectedRestaurant.restaurantId}/slots?date=${selectedDate}`);
+            const data = await res.json();
+            setSlots(data);
+        } catch (error) {}
+    }
+
+    async function loadReservations() {
+        try {
+            const res = await fetch(`${API_BASE}/api/reservations`);
+            const data = await res.json();
+            setReservations(data);
+        } catch (error) {
+            setMessage("Unable to load reservation history.");
+        }
+    }
+
+    async function cancelReservation(id) {
+        try {
+            const res = await fetch(`${API_BASE}/api/reservations/${id}/cancel`, {
+                method: "PUT"
+            });
+
+            const data = await res.json();
+            setMessage(data.message);
+            loadReservations();
+        } catch (error) {
+            setMessage("Cancel failed.");
+        }
+    }
+
+    async function markNoShow(id) {
+        try {
+            const res = await fetch(`${API_BASE}/api/reservations/${id}/no-show`, {
+                method: "PUT"
+            });
+
+            const data = await res.json();
+            setMessage(data.message);
+            loadReservations();
+        } catch (error) {
+            setMessage("No-show update failed.");
+        }
+    }
+
+    async function createWalkInBooking() {
+        const body = {
+            userName: "Walk-in Customer",
+            phone: "8888888888",
+            restaurantId: "1",
+            tableId: "2",
+            reservationDate: selectedDate,
+            slotTime: selectedSlot || "19:30",
+            guestCount: "2"
+        };
+
+        try {
+            const res = await fetch(`${API_BASE}/api/owner/reservations/walk-in`, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(body)
+            });
+
+            const data = await res.json();
+
+            if (res.status === 409) {
+                setMessage("Walk-in blocked: " + data.message);
+            } else {
+                setMessage("Walk-in booking created successfully.");
+            }
+
+            loadReservations();
+            setPage("history");
+        } catch (error) {
+            setMessage("Walk-in booking failed.");
+        }
+    }
+
+    const totalBookings = reservations.length;
+    const cancelledBookings = reservations.filter(r => r.status === "CANCELLED").length;
+    const noShowBookings = reservations.filter(r => r.status === "NO_SHOW").length;
+    const activeBookings = reservations.filter(r => r.status !== "CANCELLED" && r.status !== "NO_SHOW").length;
+    const onlineBookings = reservations.filter(r => r.channel === "ONLINE").length;
+    const walkInBookings = reservations.filter(r => r.channel === "WALK_IN").length;
+    const favoriteRestaurant = reservations.length > 0 ? reservations[0].restaurantName : "Paradise Biryani";
+
+    if (!loggedIn) {
+        return (
+            <div className="login-wrapper">
+                <div className="login-card">
+                    <div className="login-logo">🍽</div>
+                    <h2 className="fw-bold">Welcome to DineSlot</h2>
+                    <p className="text-muted">
+                        Login to access no-wait restaurant reservations, booking history, and smart dining recommendations.
+                    </p>
+
+                    <label className="form-label fw-bold">Name</label>
+                    <input
+                        className="form-control mb-3"
+                        value={userName}
+                        onChange={(e) => setUserName(e.target.value)}
+                        placeholder="Enter your name"
+                    />
+
+                    <label className="form-label fw-bold">Phone</label>
+                    <input
+                        className="form-control mb-3"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="Enter phone number"
+                    />
+
+                    <button className="btn btn-dark w-100 p-3 rounded-4 fw-bold" onClick={login}>
+                        Login / Continue
+                    </button>
+
+                    <div className="alert alert-warning mt-3 mb-0">
+                        Demo login for hackathon. No paid authentication required.
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    return (
+        <div className="app-layout">
+            <aside className="sidebar">
+                <div className="brand">
+                    <div className="brand-icon">🍽</div>
+                    <div>
+                        <div className="brand-title">DineSlot</div>
+                        <div className="brand-subtitle">Reservation Platform</div>
+                    </div>
+                </div>
+
+                <NavItem icon="🏠" label="Home" active={page === "home"} onClick={() => goTo("home")} />
+                <NavItem icon="📊" label="Dashboard" active={page === "dashboard"} onClick={() => goTo("dashboard")} />
+                <NavItem icon="🔍" label="Search Restaurants" active={page === "search"} onClick={() => goTo("search")} />
+                <NavItem icon="⚡" label="Hungry Now" active={page === "hungry"} onClick={hungryNow} />
+                <NavItem icon="🪑" label="Reservations" active={page === "reservations"} onClick={() => goTo("reservations")} />
+                <NavItem icon="🍱" label="Menu" active={page === "menu"} onClick={() => goTo("menu")} />
+                <NavItem icon="🕘" label="History" active={page === "history"} onClick={() => goTo("history")} />
+                <NavItem icon="📈" label="Analytics" active={page === "analytics"} onClick={() => goTo("analytics")} />
+                <NavItem icon="🏪" label="Owner Panel" active={page === "owner"} onClick={() => goTo("owner")} />
+                <NavItem icon="⚙️" label="Settings" active={page === "settings"} onClick={() => goTo("settings")} />
+            </aside>
+
+            <main className="main-content">
+                <div className="topbar">
+                    <div className="d-flex align-items-center gap-2">
+                        <button className="mobile-menu-btn">☰</button>
+                        <input
+                            className="top-search"
+                            value={area}
+                            onChange={(e) => setArea(e.target.value)}
+                            placeholder="Search by area, cuisine, restaurant..."
+                        />
+                    </div>
+
+                    <div className="d-flex align-items-center gap-3">
+                        <button className="btn btn-outline-dark btn-sm rounded-4" onClick={logout}>
+                            Logout
+                        </button>
+                        <div className="profile-badge">
+                            {userName.charAt(0).toUpperCase()}
+                        </div>
+                    </div>
+                </div>
+
+                <div className="page-container">
+                    {message && (
+                        <div className="alert alert-info rounded-4">
+                            {message}
+                        </div>
+                    )}
+
+                    {page === "home" && (
+                        <HomePage
+                            goTo={goTo}
+                            hungryNow={hungryNow}
+                            searchRestaurants={searchRestaurants}
+                            totalBookings={totalBookings}
+                            activeBookings={activeBookings}
+                            favoriteRestaurant={favoriteRestaurant}
+                        />
+                    )}
+
+                    {page === "dashboard" && (
+                        <DashboardPage
+                            totalBookings={totalBookings}
+                            activeBookings={activeBookings}
+                            cancelledBookings={cancelledBookings}
+                            noShowBookings={noShowBookings}
+                            onlineBookings={onlineBookings}
+                            walkInBookings={walkInBookings}
+                            favoriteRestaurant={favoriteRestaurant}
+                            goTo={goTo}
+                            hungryNow={hungryNow}
+                        />
+                    )}
+
+                    {(page === "search" || page === "hungry") && (
+                        <SearchPage
+                            page={page}
+                            area={area}
+                            setArea={setArea}
+                            openNow={openNow}
+                            setOpenNow={setOpenNow}
+                            familyFriendly={familyFriendly}
+                            setFamilyFriendly={setFamilyFriendly}
+                            budgetMax={budgetMax}
+                            setBudgetMax={setBudgetMax}
+                            searchRestaurants={searchRestaurants}
+                            hungryNow={hungryNow}
+                            restaurants={restaurants}
+                            viewSlots={viewSlots}
+                            viewMenu={viewMenu}
+                        />
+                    )}
+
+                    {page === "reservations" && (
+                        <ReservationPage
+                            selectedRestaurant={selectedRestaurant}
+                            selectedDate={selectedDate}
+                            setSelectedDate={setSelectedDate}
+                            slots={slots}
+                            selectedSlot={selectedSlot}
+                            selectSlot={selectSlot}
+                            availableTables={availableTables}
+                            selectedTable={selectedTable}
+                            setSelectedTable={setSelectedTable}
+                            userName={userName}
+                            setUserName={setUserName}
+                            guestCount={guestCount}
+                            setGuestCount={setGuestCount}
+                            bookReservation={bookReservation}
+                            restaurants={restaurants}
+                            viewSlots={viewSlots}
+                        />
+                    )}
+
+                    {page === "menu" && (
+                        <MenuPage
+                            selectedRestaurant={selectedRestaurant}
+                            menu={menu}
+                            restaurants={restaurants}
+                            viewMenu={viewMenu}
+                        />
+                    )}
+
+                    {page === "history" && (
+                        <HistoryPage
+                            reservations={reservations}
+                            loadReservations={loadReservations}
+                            cancelReservation={cancelReservation}
+                            markNoShow={markNoShow}
+                        />
+                    )}
+
+                    {page === "analytics" && (
+                        <AnalyticsPage
+                            totalBookings={totalBookings}
+                            activeBookings={activeBookings}
+                            cancelledBookings={cancelledBookings}
+                            noShowBookings={noShowBookings}
+                            onlineBookings={onlineBookings}
+                            walkInBookings={walkInBookings}
+                            favoriteRestaurant={favoriteRestaurant}
+                            area={area}
+                        />
+                    )}
+
+                    {page === "owner" && (
+                        <OwnerPage
+                            createWalkInBooking={createWalkInBooking}
+                            reservations={reservations}
+                            loadReservations={loadReservations}
+                            markNoShow={markNoShow}
+                            cancelReservation={cancelReservation}
+                        />
+                    )}
+
+                    {page === "settings" && (
+                        <SettingsPage />
+                    )}
+                </div>
+            </main>
+
+            <div className="mobile-bottom-nav">
+                <MobileNav icon="🏠" label="Home" active={page === "home"} onClick={() => goTo("home")} />
+                <MobileNav icon="🔍" label="Search" active={page === "search"} onClick={() => goTo("search")} />
+                <MobileNav icon="⚡" label="Hungry" active={page === "hungry"} onClick={hungryNow} />
+                <MobileNav icon="🕘" label="History" active={page === "history"} onClick={() => goTo("history")} />
+                <MobileNav icon="📈" label="Stats" active={page === "analytics"} onClick={() => goTo("analytics")} />
+            </div>
+        </div>
+    );
+}
+
+function NavItem({icon, label, active, onClick}) {
+    return (
+        <div className={`nav-link-custom ${active ? "active" : ""}`} onClick={onClick}>
+            <span className="nav-icon">{icon}</span>
+            <span>{label}</span>
+        </div>
+    );
+}
+
+function MobileNav({icon, label, active, onClick}) {
+    return (
+        <div className={`mobile-nav-item ${active ? "active" : ""}`} onClick={onClick}>
+            <span>{icon}</span>
+            {label}
+        </div>
+    );
+}
+
+function HomePage({goTo, hungryNow, searchRestaurants, totalBookings, activeBookings, favoriteRestaurant}) {
+    return (
+        <>
+            <div className="hero">
+                <div>
+                    <h1>DineSlot Reservation Center</h1>
+                    <p>
+                        Enterprise-style restaurant table reservation system for live slot availability,
+                        no-wait dining, user history, owner walk-in management, and booking analytics.
+                    </p>
+                    <div className="d-flex gap-2 flex-wrap mt-3">
+                        <span className="soft-badge" style={{background:"#dbeafe", color:"#1d4ed8"}}>Java Backend</span>
+                        <span className="soft-badge" style={{background:"#dcfce7", color:"#166534"}}>MySQL Database</span>
+                        <span className="soft-badge" style={{background:"#fff7ed", color:"#c2410c"}}>Map + Set + List</span>
+                        <span className="soft-badge" style={{background:"#fef3c7", color:"#92400e"}}>No-Wait Finder</span>
+                    </div>
+                    <div className="hero-actions">
+                        <button className="btn-orange" onClick={() => searchRestaurants(true)}>
+                            Search Restaurants
+                        </button>
+                        <button className="btn-blue-outline" onClick={hungryNow}>
+                            I Am Hungry Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <h3 className="section-title">Quick Management Panels</h3>
+
+            <div className="quick-panels">
+                <QuickCard icon="🔍" title="Restaurant Search" desc="Find restaurants by area, budget, and family filters." onClick={() => goTo("search")} />
+                <QuickCard icon="🪑" title="Reserve Table" desc="View slots, tables, and confirm bookings." onClick={() => goTo("reservations")} />
+                <QuickCard icon="🕘" title="Booking History" desc="Track reservations, cancellations, and no-shows." onClick={() => goTo("history")} />
+                <QuickCard icon="📈" title="Analytics" desc="View personal dining insights and recommendations." onClick={() => goTo("analytics")} />
+            </div>
+
+            <div className="recommendation-box">
+                <h4 className="fw-bold">✨ Personalized Recommendation</h4>
+                <p className="mb-1">
+                    Based on your history, we recommend <b>{favoriteRestaurant}</b> for your next dinner.
+                </p>
+                <p className="mb-0">
+                    Suggested time: <b>7:30 PM</b> · Suggested budget: <b>₹500 - ₹1000</b>
+                </p>
+            </div>
+        </>
+    );
+}
+
+function QuickCard({icon, title, desc, onClick}) {
+    return (
+        <div className="quick-card" onClick={onClick}>
+            <div className="quick-card-icon">{icon}</div>
+            <div className="quick-card-title">{title}</div>
+            <div className="quick-card-desc">{desc}</div>
+            <div className="mt-3">
+                <span className="soft-badge">Open</span>
+            </div>
+        </div>
+    );
+}
+
+function DashboardPage({
+    totalBookings,
+    activeBookings,
+    cancelledBookings,
+    noShowBookings,
+    onlineBookings,
+    walkInBookings,
+    favoriteRestaurant,
+    goTo,
+    hungryNow
+}) {
+    return (
+        <>
+            <h3 className="section-title">Dashboard Overview</h3>
+
+            <div className="analytics-grid">
+                <Metric title="Total Bookings" value={totalBookings} />
+                <Metric title="Active Bookings" value={activeBookings} />
+                <Metric title="Cancelled" value={cancelledBookings} />
+                <Metric title="No-Shows" value={noShowBookings} />
+            </div>
+
+            <div className="quick-panels">
+                <QuickCard icon="⚡" title="Hungry Now" desc="Open restaurants with immediate table availability." onClick={hungryNow} />
+                <QuickCard icon="🏪" title="Owner Panel" desc="Add walk-in booking and manage no-shows." onClick={() => goTo("owner")} />
+                <QuickCard icon="🍱" title="Menu Insights" desc="View popular dishes and recommendations." onClick={() => goTo("menu")} />
+                <QuickCard icon="📊" title="User Analytics" desc="Personal history and dining insights." onClick={() => goTo("analytics")} />
+            </div>
+
+            <div className="recommendation-box">
+                <h4 className="fw-bold">Smart Recommendation Engine</h4>
+                <p><b>Favorite Restaurant:</b> {favoriteRestaurant}</p>
+                <p><b>Online Bookings:</b> {onlineBookings}</p>
+                <p><b>Walk-In Bookings:</b> {walkInBookings}</p>
+                <p className="mb-0"><b>Recommended Dish:</b> Chicken Biryani Combo + Sweet Lassi</p>
+            </div>
+        </>
+    );
+}
+
+function Metric({title, value}) {
+    return (
+        <div className="analytics-card">
+            <div className="analytics-number">{value}</div>
+            <div className="fw-bold">{title}</div>
+        </div>
+    );
+}
+
+function SearchPage({
+    page,
+    area,
+    setArea,
+    openNow,
+    setOpenNow,
+    familyFriendly,
+    setFamilyFriendly,
+    budgetMax,
+    setBudgetMax,
+    searchRestaurants,
+    hungryNow,
+    restaurants,
+    viewSlots,
+    viewMenu
+}) {
+    return (
+        <>
+            <h3 className="section-title">
+                {page === "hungry" ? "Hungry Now Restaurants" : "Restaurant Search"}
+            </h3>
+
+            <div className="search-panel">
+                <div className="row g-3 align-items-end">
+                    <div className="col-md-3">
+                        <label className="form-label fw-bold">📍 Area</label>
+                        <select className="form-select" value={area} onChange={(e) => setArea(e.target.value)}>
+                            <option>Gachibowli</option>
+                            <option>Madhapur</option>
+                            <option>Kukatpally</option>
+                        </select>
+                    </div>
+
+                    <div className="col-md-3">
+                        <label className="form-label fw-bold">💰 Budget for 2</label>
+                        <select className="form-select" value={budgetMax} onChange={(e) => setBudgetMax(e.target.value)}>
+                            <option value="999999">Any Budget</option>
+                            <option value="300">Under ₹300</option>
+                            <option value="500">₹300 - ₹500</option>
+                            <option value="1000">₹500 - ₹1000</option>
+                            <option value="2000">₹1000 - ₹2000</option>
+                        </select>
+                    </div>
+
+                    <div className="col-md-2">
+                        <label className="form-check">
+                            <input className="form-check-input" type="checkbox" checked={openNow} onChange={(e) => setOpenNow(e.target.checked)} />
+                            Open Now
+                        </label>
+                    </div>
+
+                    <div className="col-md-2">
+                        <label className="form-check">
+                            <input className="form-check-input" type="checkbox" checked={familyFriendly} onChange={(e) => setFamilyFriendly(e.target.checked)} />
+                            Family
+                        </label>
+                    </div>
+
+                    <div className="col-md-2">
+                        <button className="btn btn-warning w-100 fw-bold" onClick={() => searchRestaurants(true)}>
+                            Search
+                        </button>
+                    </div>
+
+                    <div className="col-md-12">
+                        <button className="btn btn-dark fw-bold" onClick={hungryNow}>
+                            🍽 I Am Hungry Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {restaurants.length === 0 && (
+                <div className="alert alert-warning rounded-4">
+                    No restaurants found. Try another area or reset filters.
+                </div>
+            )}
+
+            {restaurants.map((restaurant) => (
+                <RestaurantCard
+                    key={restaurant.restaurantId}
+                    restaurant={restaurant}
+                    viewSlots={viewSlots}
+                    viewMenu={viewMenu}
+                />
+            ))}
+        </>
+    );
+}
+
+function RestaurantCard({restaurant, viewSlots, viewMenu}) {
+    return (
+        <div className="restaurant-card">
+            <div className="restaurant-top">
+                <div>
+                    <div className="restaurant-name">{restaurant.name}</div>
+                    <div className="muted">
+                        {restaurant.area} · {restaurant.cuisine || "Multi Cuisine"} · ⭐ {restaurant.rating || "4.5"}
+                    </div>
+                </div>
+
+                <div className={restaurant.openStatus === "Open Now" ? "status-open" : "status-closed"}>
+                    {restaurant.openStatus}
+                </div>
+            </div>
+
+            <div className="row mt-3">
+                <div className="col-md-6">
+                    <p className="mb-1"><b>Next Slot:</b> {restaurant.nextAvailableSlot || restaurant.availableSlot || "Check Slots"}</p>
+                    <p className="mb-1"><b>Avg Cost:</b> ₹{restaurant.averageCostForTwo} for 2</p>
+                    <p className="mb-1"><b>Crowd:</b> {restaurant.crowdLevel}</p>
+                </div>
+
+                <div className="col-md-6">
+                    {restaurant.availableTables && <p className="mb-1"><b>Available Tables:</b> {restaurant.availableTables}</p>}
+                    {restaurant.waitTime && <p className="mb-1"><b>Wait Time:</b> {restaurant.waitTime}</p>}
+                    {restaurant.distance && <p className="mb-1"><b>Distance:</b> {restaurant.distance}</p>}
+                </div>
+            </div>
+
+            <div>
+                {restaurant.familyFriendly && <span className="soft-badge">Family Friendly</span>}
+                {restaurant.parking && <span className="soft-badge">Parking</span>}
+                {restaurant.ac && <span className="soft-badge">AC Seating</span>}
+                <span className="soft-badge">No-Wait</span>
+                <span className="soft-badge">Budget Dining</span>
+            </div>
+
+            <div className="d-flex gap-2 mt-3 flex-wrap">
+                <button className="btn btn-dark fw-bold rounded-4" onClick={() => viewSlots(restaurant)}>
+                    View Slots
+                </button>
+
+                <button className="btn btn-outline-dark fw-bold rounded-4" onClick={() => viewMenu(restaurant)}>
+                    View Menu
+                </button>
+            </div>
+        </div>
+    );
+}
+
+function ReservationPage({
+    selectedRestaurant,
+    selectedDate,
+    setSelectedDate,
+    slots,
+    selectedSlot,
+    selectSlot,
+    availableTables,
+    selectedTable,
+    setSelectedTable,
+    userName,
+    setUserName,
+    guestCount,
+    setGuestCount,
+    bookReservation,
+    restaurants,
+    viewSlots
+}) {
+    return (
+        <>
+            <h3 className="section-title">Table Reservation Center</h3>
+
+            {!selectedRestaurant && (
+                <div className="info-panel">
+                    <h5 className="fw-bold">Select a restaurant first</h5>
+                    <p className="muted">Choose any restaurant below to start slot booking.</p>
+
+                    {restaurants.map((r) => (
+                        <button key={r.restaurantId} className="btn btn-outline-dark rounded-4 me-2 mb-2" onClick={() => viewSlots(r)}>
+                            {r.name}
+                        </button>
+                    ))}
+                </div>
+            )}
+
+            {selectedRestaurant && (
+                <div className="restaurant-grid">
+                    <div>
+                        <div className="info-panel">
+                            <h4 className="fw-bold">{selectedRestaurant.name}</h4>
+                            <p className="mb-1"><b>Area:</b> {selectedRestaurant.area}</p>
+                            <p className="mb-1"><b>Date:</b> {selectedDate}</p>
+                            <input className="form-control mt-2" type="date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)} />
+                        </div>
+
+                        <div className="info-panel">
+                            <h5 className="fw-bold">Available Slots</h5>
+
+                            {slots.length === 0 && (
+                                <div className="alert alert-warning">Click View Slots from restaurant search.</div>
+                            )}
+
+                            {slots.map((slot) => (
+                                <div
+                                    key={slot.slot}
+                                    className={`slot-item ${selectedSlot === slot.slot ? "slot-selected" : ""}`}
+                                    onClick={() => selectSlot(slot.slot)}
+                                >
+                                    <b>{slot.slot}</b>
+                                    <span>{slot.availableTables} tables · {slot.status}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div className="info-panel">
+                            <h5 className="fw-bold">Live Table Map</h5>
+                            <p className="muted">Green tables are available for the selected slot.</p>
+
+                            {availableTables.length === 0 && (
+                                <div className="alert alert-warning">
+                                    Select a slot to view available tables.
+                                </div>
+                            )}
+
+                            <div className="table-map">
+                                {availableTables.map((table) => (
+                                    <div
+                                        key={table.tableId}
+                                        className={`table-chip ${selectedTable && selectedTable.tableId === table.tableId ? "table-selected" : ""}`}
+                                        onClick={() => setSelectedTable(table)}
+                                    >
+                                        {table.tableNumber}
+                                        <br />
+                                        {table.capacity} seats
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="info-panel">
+                            <h5 className="fw-bold">Reservation Summary</h5>
+
+                            <p><b>Restaurant:</b> {selectedRestaurant.name}</p>
+                            <p><b>Date:</b> {selectedDate}</p>
+                            <p><b>Slot:</b> {selectedSlot || "Not selected"}</p>
+                            <p><b>Table:</b> {selectedTable ? selectedTable.tableNumber : "Not selected"}</p>
+
+                            <div className="row g-2">
+                                <div className="col-md-6">
+                                    <input className="form-control" value={userName} onChange={(e) => setUserName(e.target.value)} />
+                                </div>
+                                <div className="col-md-6">
+                                    <input className="form-control" value={guestCount} onChange={(e) => setGuestCount(e.target.value)} />
+                                </div>
+                            </div>
+
+                            <button className="btn btn-success w-100 mt-3 fw-bold rounded-4" onClick={bookReservation}>
+                                Confirm Reservation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </>
+    );
+}
+
+function MenuPage({selectedRestaurant, menu, restaurants, viewMenu}) {
+    return (
+        <>
+            <h3 className="section-title">Menu & Smart Food Suggestions</h3>
+
+            {!selectedRestaurant && (
+                <div className="info-panel">
+                    <h5 className="fw-bold">Choose a restaurant menu</h5>
+                    {restaurants.map((r) => (
+                        <button key={r.restaurantId} className="btn btn-outline-dark rounded-4 me-2 mb-2" onClick={() => viewMenu(r)}>
+                            {r.name}
+                        </button>
+                    ))}
+                </div>
+            )}
+
+            <div className="recommendation-box">
+                <h4 className="fw-bold">Recommended for your dinner</h4>
+                <p className="mb-0">
+                    Family Biryani Combo · Butter Naan · Paneer Butter Masala · Sweet Lassi
+                </p>
+            </div>
+
+            <div className="info-panel mt-3">
+                <h5 className="fw-bold">
+                    {selectedRestaurant ? selectedRestaurant.name + " Menu" : "Menu"}
+                </h5>
+
+                {menu.length === 0 && (
+                    <div className="alert alert-warning">
+                        Open a restaurant menu from search page.
+                    </div>
+                )}
+
+                {menu.map((item, index) => (
+                    <div className="menu-item" key={index}>
+                        <div className="d-flex justify-content-between">
+                            <b>{item.name}</b>
+                            <b>₹{item.price}</b>
+                        </div>
+                        <div className="muted">
+                            {item.category} · {item.vegType} · {item.preparationTime} mins
+                        </div>
+                        {item.popular && <span className="soft-badge">Popular</span>}
+                        {item.chefRecommended && <span className="soft-badge">Chef Recommended</span>}
+                    </div>
+                ))}
+            </div>
+        </>
+    );
+}
+
+function HistoryPage({reservations, loadReservations, cancelReservation, markNoShow}) {
+    return (
+        <>
+            <div className="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <h3 className="section-title m-0">Booking History</h3>
+                <button className="btn btn-outline-dark rounded-4 fw-bold" onClick={loadReservations}>
+                    Refresh
+                </button>
+            </div>
+
+            <div className="mt-3">
+                {reservations.length === 0 && (
+                    <div className="alert alert-warning rounded-4">
+                        No reservations yet.
+                    </div>
+                )}
+
+                {reservations.map((r) => (
+                    <div className="history-card" key={r.reservationId}>
+                        <div className="d-flex justify-content-between gap-2 flex-wrap">
+                            <div>
+                                <h5 className="fw-bold">{r.restaurantName}</h5>
+                                <p className="mb-1"><b>User:</b> {r.userName}</p>
+                                <p className="mb-1"><b>Table:</b> {r.tableNumber}</p>
+                                <p className="mb-1"><b>Date:</b> {r.reservationDate}</p>
+                                <p className="mb-1"><b>Slot:</b> {r.slotTime}</p>
+                                <p className="mb-1"><b>Guests:</b> {r.guestCount}</p>
+                                <p className="mb-1"><b>Channel:</b> {r.channel}</p>
+                                <p className="mb-0"><b>Status:</b> {r.status}</p>
+                            </div>
+
+                            {r.status !== "CANCELLED" && r.status !== "NO_SHOW" && (
+                                <div className="d-flex align-items-start gap-2">
+                                    <button className="btn btn-danger btn-sm rounded-4" onClick={() => cancelReservation(r.reservationId)}>
+                                        Cancel
+                                    </button>
+                                    <button className="btn btn-warning btn-sm rounded-4" onClick={() => markNoShow(r.reservationId)}>
+                                        No-Show
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </>
+    );
+}
+
+function AnalyticsPage({
+    totalBookings,
+    activeBookings,
+    cancelledBookings,
+    noShowBookings,
+    onlineBookings,
+    walkInBookings,
+    favoriteRestaurant,
+    area
+}) {
+    return (
+        <>
+            <h3 className="section-title">Personal Analytics</h3>
+
+            <div className="analytics-grid">
+                <Metric title="Total Visits" value={totalBookings} />
+                <Metric title="Active" value={activeBookings} />
+                <Metric title="Cancelled" value={cancelledBookings} />
+                <Metric title="No-Shows" value={noShowBookings} />
+            </div>
+
+            <div className="analytics-grid mt-3">
+                <Metric title="Online" value={onlineBookings} />
+                <Metric title="Walk-In" value={walkInBookings} />
+                <Metric title="Trust Score" value="96%" />
+                <Metric title="Best Time" value="7:30" />
+            </div>
+
+            <div className="recommendation-box">
+                <h4 className="fw-bold">User Dining Insights</h4>
+                <p><b>Favorite Restaurant:</b> {favoriteRestaurant}</p>
+                <p><b>Preferred Area:</b> {area}</p>
+                <p><b>Recommended Budget:</b> ₹500 - ₹1000</p>
+                <p className="mb-0"><b>Smart Recommendation:</b> Use Hungry Now for no-wait family dining.</p>
+            </div>
+
+            <div className="info-panel mt-3">
+                <h5 className="fw-bold">PS-80 Technical Proof</h5>
+                <p><b>Map:</b> Prevents double-booking using TableSlotKey.</p>
+                <p><b>Set:</b> Calculates available tables using allTables minus bookedTables.</p>
+                <p><b>List:</b> Displays restaurants, slots, menu items, and reservation history.</p>
+            </div>
+        </>
+    );
+}
+
+function OwnerPage({createWalkInBooking, reservations, loadReservations, markNoShow, cancelReservation}) {
+    return (
+        <>
+            <h3 className="section-title">Owner Management Panel</h3>
+
+            <div className="quick-panels">
+                <QuickCard icon="🚶" title="Walk-In Booking" desc="Add walk-in customer after conflict check." onClick={createWalkInBooking} />
+                <QuickCard icon="📞" title="Phone Booking" desc="Simulated as owner booking channel." onClick={createWalkInBooking} />
+                <QuickCard icon="🚫" title="No-Show Control" desc="Release tables when customers do not arrive." onClick={loadReservations} />
+                <QuickCard icon="📊" title="Occupancy" desc="View reservations and crowd level." onClick={loadReservations} />
+            </div>
+
+            <div className="info-panel mt-3">
+                <h5 className="fw-bold">Today’s Reservation Control</h5>
+
+                {reservations.length === 0 && (
+                    <div className="alert alert-warning">
+                        No reservations available.
+                    </div>
+                )}
+
+                {reservations.map((r) => (
+                    <div className="history-card" key={r.reservationId}>
+                        <h5 className="fw-bold">{r.restaurantName}</h5>
+                        <p className="mb-1"><b>User:</b> {r.userName}</p>
+                        <p className="mb-1"><b>Table:</b> {r.tableNumber} · <b>Slot:</b> {r.slotTime}</p>
+                        <p className="mb-1"><b>Channel:</b> {r.channel}</p>
+                        <p className="mb-2"><b>Status:</b> {r.status}</p>
+
+                        {r.status !== "CANCELLED" && r.status !== "NO_SHOW" && (
+                            <div className="d-flex gap-2">
+                                <button className="btn btn-warning btn-sm rounded-4" onClick={() => markNoShow(r.reservationId)}>
+                                    Mark No-Show
+                                </button>
+                                <button className="btn btn-danger btn-sm rounded-4" onClick={() => cancelReservation(r.reservationId)}>
+                                    Cancel
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                ))}
+            </div>
+        </>
+    );
+}
+
+function SettingsPage() {
+    return (
+        <>
+            <h3 className="section-title">System Settings</h3>
+
+            <div className="info-panel">
+    <h5 className="fw-bold">Hackathon Demo Notes</h5>
+    <p>1. Start MySQL first.</p>
+    <p>2. Run backend using <b>backend/run-backend.bat</b>.</p>
+    <p>3. Open frontend <b>frontend/index.html</b>.</p>
+    <p>4. Before demo, run <b>database/demo-reset.sql</b> in MySQL Workbench.</p>
+    <p>5. Show restaurant search, Hungry Now, reservation, duplicate booking block, cancellation, walk-in, no-show, history, and analytics.</p>
+
+    <div className="alert alert-success rounded-4">
+        Main demo proof: Same table + same date + same slot is blocked by Java Map.
+    </div>
+</div>
+
+            <div className="info-panel">
+                <h5 className="fw-bold">Hackathon Demo Notes</h5>
+                <p>Run MySQL first.</p>
+                <p>Run backend using <b>run-backend.bat</b>.</p>
+                <p>Open frontend <b>index.html</b>.</p>
+                <p>Show double-booking prevention using same table, same date, same slot.</p>
+            </div>
+        </>
+    );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

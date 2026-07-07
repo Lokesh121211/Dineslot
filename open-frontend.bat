@@ -1,0 +1,3 @@
+@echo off
+echo Opening DineSlot Frontend...
+start index.html
